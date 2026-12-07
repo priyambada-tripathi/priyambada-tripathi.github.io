@@ -5,250 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Dr. Priyambada Tripathi, Associate Professor at Vidyashilp University, Bengaluru: teaching in mathematics, statistics and data science; research in nonlinear dynamics and chaos.">
 <meta name="author" content="Priyambada Tripathi">
-<title>Dr. Priyambada Tripathi</title>
+<title>Priyambada Tripathi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE academic, calm and formal, a teacher first
-   IDEA a mathematician's journal page: a figure of a chaotic system with the lecture notes around it
-   PICTURE a Lorenz strange attractor traced live in ultramarine, her research field made visible
-   COLOUR white ground, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18
-   TYPE Spectral 500 for headings + Inter for text
-   LAYOUT name and roles over the attractor band; sticky one-line section nav; teaching leads, then publications, links, GitHub */
+/* Style modelled on a simple academic homepage: portrait + name header,
+   one line of profile links, an uppercase menu bar, and one white card per page.
+   Each menu item shows its own section (#teaching, #publications, ...), so the whole site is one file. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d0e18);
---ink:light-dark(#14110f,#ecebf3);
---soft:light-dark(#55565f,#a6a8b8);
---line:light-dark(#dfe1e8,#262839);
---blue:light-dark(#1d2bd8,#8d96ff);
---tint:light-dark(#f1f3fd,#151831);
---band:light-dark(#1d2bd8,#151a52);
---bandink:#ffffff}
+--bg:light-dark(#f4f5f7,#121418);
+--card:light-dark(#ffffff,#1b1e24);
+--ink:light-dark(#1f2328,#e8e9ec);
+--soft:light-dark(#5b6270,#a3a9b6);
+--line:light-dark(#dde0e5,#2c3038);
+--accent:light-dark(#8c1d40,#f08fae);
+--nav:light-dark(#8c1d40,#2a1a21);
+--navink:#ffffff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--blue);text-underline-offset:3px}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(32px,4.4vw,46px)}
-h3{font-size:22px}
-p{margin:0 0 1em}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.hero{border-bottom:1px solid var(--line);padding-bottom:0}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero h1{font-size:clamp(40px,6vw,64px)}
-.role{font-size:18px;margin:16px 0 6px}
-.meta{color:var(--soft);margin:0 0 20px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(24px,4vw,48px)}
-.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;background:var(--bg)}
-.chip:hover{border-color:var(--blue);color:var(--blue)}
-.chip.main{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d0e18)}
-.fig{position:relative;min-height:380px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig figcaption{position:absolute;right:0;bottom:12px;font-size:13px;color:var(--soft);background:var(--bg);padding:2px 0 2px 8px}
-#att path{fill:none;stroke:var(--blue);stroke-width:.8;stroke-linejoin:round}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto;scrollbar-width:none}
-.nav a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:2px solid transparent}
-.nav a:hover,.nav a.on{color:var(--blue);border-color:var(--blue)}
-.nav .n{color:var(--soft);font-size:13px;margin-right:6px}
-.teach{background:var(--band);color:var(--bandink)}
-.teach a{color:#fff}
-.lead{font-size:18px;max-width:62ch;margin-top:16px;opacity:.92}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:rgba(255,255,255,.25);margin:clamp(28px,4vw,44px) 0 0;border:1px solid rgba(255,255,255,.25)}
-.stat{background:var(--band);padding:18px 20px}
-.stat b{display:block;font:500 clamp(40px,5vw,56px)/1 Spectral,Georgia,serif;letter-spacing:-.02em}
-.stat span{font-size:15px;opacity:.85}
-.courses{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
-.box{border:1px solid var(--line);border-radius:10px;padding:clamp(18px,2.5vw,28px);background:var(--bg)}
-.box h3{margin-bottom:4px}
-.box .sub{color:var(--soft);font-size:15px;margin-bottom:14px}
-ul.cl{list-style:none;margin:0;padding:0}
-.cl li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
-.sem{font-size:13px;font-weight:600;color:var(--blue);white-space:nowrap}
-.cl .prog{display:block;font-size:13px;color:var(--soft)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,44px)}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
-.tl .y{font:500 20px/1.2 Spectral,Georgia,serif;color:var(--blue);white-space:nowrap}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.tools span{padding:6px 12px;border-radius:6px;background:var(--tint);font-size:15px}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end;margin-bottom:clamp(22px,3vw,36px)}
-.sec-head p{color:var(--soft);margin:0}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+.header{display:flex;align-items:center;gap:32px;max-width:1000px;margin:0 auto;padding:44px max(4vw,16px) 32px}
+.photo{flex:none;width:170px;height:170px;border-radius:50%;object-fit:cover;background:var(--card);border:4px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.initials{display:flex;align-items:center;justify-content:center;font:600 56px/1 "Source Sans 3",sans-serif;color:var(--accent)}
+.header h1{font-size:clamp(34px,5vw,46px);line-height:1.1;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+.header h2{font-size:20px;font-weight:400;margin:0;color:var(--soft);line-height:1.4}
+.social{margin:14px 0 0;font-size:17px;color:var(--soft)}
+.social a{white-space:nowrap}
+.social .sep{margin:0 6px;color:var(--line)}
+
+.nav{background:var(--nav);display:flex;justify-content:center;flex-wrap:wrap;padding:0 8px}
+.nav a{color:var(--navink);text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.08em;padding:14px 18px;border-bottom:3px solid transparent;min-height:48px;display:flex;align-items:center}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.nav a.active{border-bottom-color:#fff}
+
+.content{max-width:1000px;margin:0 auto;padding:32px max(4vw,16px) 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,4vw,44px)}
+.card h2{font-size:28px;margin:0 0 16px;font-weight:700;line-height:1.2}
+.card h3{font-size:21px;margin:30px 0 10px;font-weight:700;color:var(--accent)}
+.card h3:first-of-type{margin-top:8px}
+.card p{margin:0 0 1em}
+.page{display:none}
+.page.show{display:block}
+
+ul.list{margin:0;padding-left:1.2em}
+ul.list li{margin:0 0 8px;padding-left:4px}
+.prog{color:var(--soft);font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
 .pubs{list-style:none;margin:0;padding:0}
-.pub{display:grid;grid-template-columns:5em minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
-.pub .y{font:500 26px/1.1 Spectral,Georgia,serif;color:var(--blue)}
-.pub .t{font:500 20px/1.3 Spectral,Georgia,serif;margin-bottom:4px}
-.pub .a{color:var(--soft);font-size:15px}
-.pub .a strong{color:var(--ink);font-weight:600}
-.pub .v{font-size:15px;margin-top:4px}
-.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:4px;background:var(--tint);margin-left:6px;white-space:nowrap}
-.alt{background:var(--tint)}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
-.lk{display:block;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-decoration:none;color:var(--ink)}
-.lk:hover{border-color:var(--blue)}
-.lk b{display:block;font:500 20px/1.25 Spectral,Georgia,serif;color:var(--blue);margin-bottom:4px}
-.lk span{font-size:15px;color:var(--soft)}
-.lk small{display:block;font-size:13px;color:var(--soft);margin-top:8px;overflow-wrap:anywhere}
-.gh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,36px)}
-.gh svg{width:56px;height:56px;fill:var(--ink)}
-.ghl{display:flex;gap:20px;align-items:center}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blue);color:light-dark(#fff,#0d0e18);text-decoration:none;font-weight:600;white-space:nowrap}
-.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.about .tl li{grid-template-columns:5.2em minmax(0,1fr)}
-.about .tl.plain li{grid-template-columns:minmax(0,1fr)}
-footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about>:last-child{grid-column:1/-1}}
-@media(max-width:760px){.hgrid,.courses,.split,.sec-head{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}}
-@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}.gh{grid-template-columns:minmax(0,1fr)}.pub{grid-template-columns:minmax(0,1fr);gap:4px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#att path{animation:none!important}}
-@keyframes trace{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.pubs li{padding:16px 0;border-top:1px solid var(--line)}
+.pubs li:first-child{border-top:0;padding-top:4px}
+.pubs .yr{font-weight:700;margin-right:6px}
+.pubs .ti{font-style:italic}
+.pubs .ix{display:inline-block;font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{font-size:16px;border:1px solid var(--line);border-radius:4px;padding:2px 10px}
+.links{list-style:none;margin:0;padding:0}
+.links li{padding:12px 0;border-top:1px solid var(--line)}
+.links li:first-child{border-top:0}
+.links b{display:block}
+.links span{color:var(--soft);font-size:16px}
+.gh{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.gh svg{width:56px;height:56px;fill:var(--ink);flex:none}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;background:var(--accent);color:light-dark(#fff,#121418);text-decoration:none;font-weight:600}
+footer{text-align:center;color:var(--soft);font-size:15px;padding:0 16px 32px}
+
+@media(max-width:700px){
+  .header{flex-direction:column;text-align:center;gap:18px;padding-top:32px}
+  .photo{width:140px;height:140px}
+  .mobile-hide{display:none}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .nav a{padding:12px 12px;font-size:14px}
+}
 </style>
 </head>
 <body>
 
-<header class="band hero">
-  <div class="wrap hgrid">
-    <div>
-      <h1>Dr. Priyambada Tripathi</h1>
-      <p class="role">Associate Professor, School of Engineering &amp; Technology<br>Vidyashilp University, Bengaluru</p>
-      <p class="meta">Mathematics educator · Ph.D. in Applied Mathematics, University of Delhi</p>
-      <div class="chips">
-        <a class="chip main" href="#teaching">Teaching</a>
-        <a class="chip" href="https://scholar.google.com/citations?user=oXB1FKwAAAAJ&amp;hl=en">Google Scholar</a>
-        <a class="chip" href="mailto:priyambada.t@vidyashilp.edu.in">priyambada.t@vidyashilp.edu.in</a>
-      </div>
-    </div>
-    <figure class="fig" style="margin:0">
-      <svg id="att" role="img" aria-label="A Lorenz strange attractor, a classic chaotic system"></svg>
-      <figcaption>Lorenz attractor, σ = 10, ρ = 28, β = 8/3</figcaption>
-    </figure>
+<div class="header">
+  <img class="photo" id="photo" src="photo.jpg" alt="Priyambada Tripathi">
+  <div>
+    <h1>Priyambada Tripathi</h1>
+    <h2>Associate Professor at Vidyashilp University, Bengaluru</h2>
+    <h2>School of Engineering &amp; Technology</h2>
+    <p class="social">
+      <a href="https://scholar.google.com/citations?user=oXB1FKwAAAAJ&amp;hl=en">Google Scholar</a><span class="sep">|</span>
+      <a id="ghlink" href="https://github.com/priyambada-tripathi">GitHub</a><span class="sep">|</span>
+      <a href="https://arxiv.org/abs/2506.23391">arXiv</a><span class="sep">|</span>
+      <span>priyambada.t [at] vidyashilp [dot] edu [dot] in</span>
+    </p>
   </div>
-</header>
+</div>
 
-<nav aria-label="Sections">
-  <div class="nav" id="nav">
-    <a href="#teaching"><span class="n">1</span>Teaching</a>
-    <a href="#publications"><span class="n">2</span>Publications</a>
-    <a href="#links"><span class="n">3</span>Useful links</a>
-    <a href="#github"><span class="n">4</span>GitHub</a>
-    <a href="#about">About</a>
-  </div>
+<nav class="nav" id="nav">
+  <a href="#home">HOME</a>
+  <a href="#teaching">TEACHING</a>
+  <a href="#publications">PUBLICATIONS</a>
+  <a href="#links">USEFUL LINKS</a>
+  <a href="#github">GITHUB</a>
 </nav>
 
-<main>
-<section class="band teach" id="teaching">
-  <div class="wrap">
-    <h2>Teaching mathematics, statistics and data science</h2>
-    <p class="lead">Teaching since 2013: a decade of pure mathematics at Shaheed Bhagat Singh College and Dyal Singh College, University of Delhi, and since 2023 statistics, linear algebra and data storytelling for B.Tech. Data Science students at Vidyashilp University, with hands-on labs in R, Python and visualisation tools.</p>
-    <div class="stats" id="stats"></div>
-  </div>
-</section>
+<div class="content">
 
-<section class="band" aria-label="Courses taught">
-  <div class="wrap">
-    <div class="courses" id="courses"></div>
-    <div class="split">
-      <div class="box">
-        <h3>Mentoring</h3>
-        <p class="sub">Capstones, internships and national mathematics training camps</p>
-        <ul class="tl" id="mentor"></ul>
-      </div>
-      <div>
-        <div class="box">
-          <h3>Talks and outreach</h3>
-          <p class="sub">Invited lectures for students and teachers</p>
-          <ul class="tl" id="talks"></ul>
-        </div>
-        <div class="box" style="margin-top:20px">
-          <h3>Tools I teach with</h3>
-          <div class="tools" id="tools"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <!-- HOME -->
+  <section class="card page" id="home">
+    <p>I am an Associate Professor in the School of Engineering &amp; Technology at Vidyashilp University, Bengaluru, where I have taught since 2023. Before that, from 2013 to 2023, I was an Assistant Professor at Shaheed Bhagat Singh College and Dyal Singh College, University of Delhi. I hold a Ph.D. in Applied Mathematics from the University of Delhi and an M.Sc. in Mathematics from Banaras Hindu University, Varanasi.</p>
+    <p>Teaching is at the centre of my work. At Vidyashilp I teach statistics with R, linear algebra, calculus and data visualization and storytelling to B.Tech. (Hons.) Data Science students, and I mentor their capstone projects and summer internships. At the University of Delhi I taught across the B.Sc. (Hons.) Mathematics curriculum, from calculus and real analysis to group theory, ring theory and financial mathematics. I have also mentored students in several national Mathematics Training and Talent Search (MTTS) programmes. See my <a href="#teaching" data-nav>teaching page</a> for details.</p>
+    <p>My research is in nonlinear dynamics: chaos theory, stability of dynamical models, synchronization of chaotic systems, and soliton theory, the study of localized coherent waves in dispersive models. My work has appeared in <em>Pramana – Journal of Physics</em>, the <em>International Journal of Dynamics and Control</em> and <em>Nonlinear Dynamics and Systems Theory</em>. See my <a href="#publications" data-nav>publications</a>.</p>
+    <p>I qualified the CSIR JRF with All India Rank 153 and was awarded the UGC Meritorious Students’ Fellowship for my Ph.D.</p>
+  </section>
 
-<section class="band alt" id="publications">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Publications</h2>
-      <p>Research in nonlinear dynamics: chaos theory, stability of dynamical models, synchronization of chaotic systems, and solitons in dispersive models.</p>
-    </div>
-    <div class="box"><ul class="pubs" id="pubs"></ul></div>
-  </div>
-</section>
+  <!-- TEACHING -->
+  <section class="card page" id="teaching">
+    <h2>Teaching</h2>
+    <p>Teaching since 2013: a decade of pure mathematics at Shaheed Bhagat Singh College and Dyal Singh College, University of Delhi, and since 2023 statistics, linear algebra and data storytelling for B.Tech. Data Science students at Vidyashilp University, with hands-on labs in R, Python and visualisation tools.</p>
 
-<section class="band" id="links">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Useful links</h2>
-      <p>Profiles, recorded talks, and resources for students in my courses.</p>
-    </div>
-    <div class="links" id="lk"></div>
-  </div>
-</section>
+    <h3>Vidyashilp University <span class="prog">(2023 – present)</span></h3>
+    <ul class="list" id="vsu"></ul>
 
-<section class="band alt" id="github">
-  <div class="wrap">
-    <h2 style="margin-bottom:24px">GitHub</h2>
-    <div class="gh" style="background:var(--bg)">
-      <div class="ghl">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        <div>
-          <h3>Course code and teaching notebooks</h3>
-          <p style="margin:4px 0 0;color:var(--soft)">R scripts, data-visualisation notebooks and lab material from my courses.</p>
-        </div>
+    <h3>University of Delhi <span class="prog">(2013 – 2023, Shaheed Bhagat Singh College and Dyal Singh College)</span></h3>
+    <ul class="list two" id="du"></ul>
+
+    <h3>Mentoring</h3>
+    <ul class="list" id="mentor"></ul>
+
+    <h3>Talks and outreach</h3>
+    <ul class="list" id="talks"></ul>
+
+    <h3>Tools I teach with</h3>
+    <div class="tools" id="tools"></div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="card page" id="publications">
+    <h2>Publications</h2>
+    <p>Research interests: nonlinear dynamics (chaos theory, stability of dynamical models, synchronization of chaotic systems) and soliton theory (localized coherent waves and their dynamics in dispersive models). A full list is on <a href="https://scholar.google.com/citations?user=oXB1FKwAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    <ul class="pubs" id="pubs"></ul>
+  </section>
+
+  <!-- USEFUL LINKS -->
+  <section class="card page" id="links">
+    <h2>Useful links</h2>
+    <ul class="links" id="lk"></ul>
+  </section>
+
+  <!-- GITHUB -->
+  <section class="card page" id="github">
+    <h2>GitHub</h2>
+    <div class="gh">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <div style="flex:1 1 16em">
+        <p style="margin:0"><b>Course code and teaching notebooks</b><br><span class="prog">R scripts, data-visualisation notebooks and lab material from my courses.</span></p>
       </div>
       <a class="btn" id="ghbtn" href="https://github.com/priyambada-tripathi">Open GitHub profile</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="band" id="about">
-  <div class="wrap">
-    <h2 style="margin-bottom:28px">About</h2>
-    <div class="about">
-      <div>
-        <h3>Appointments</h3>
-        <ul class="tl" style="margin-top:12px">
-          <li><span class="y" style="font-size:16px">2026 –</span><span>Associate Professor, School of Engineering &amp; Technology, Vidyashilp University</span></li>
-          <li><span class="y" style="font-size:16px">2023–26</span><span>Assistant Professor, School of Engineering &amp; Technology, Vidyashilp University</span></li>
-          <li><span class="y" style="font-size:16px">2013–23</span><span>Assistant Professor, Shaheed Bhagat Singh College and Dyal Singh College, University of Delhi</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Education</h3>
-        <ul class="tl plain" style="margin-top:12px">
-          <li><span>Ph.D., Applied Mathematics, University of Delhi</span></li>
-          <li><span>M.Sc., Mathematics, Banaras Hindu University, Varanasi</span></li>
-          <li><span>B.Sc., Mathematics and Physics</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Achievements</h3>
-        <ul class="tl plain" style="margin-top:12px">
-          <li><span>CSIR JRF qualified, All India Rank 153</span></li>
-          <li><span>UGC Meritorious Students’ Fellowship for Ph.D.</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+</div>
 
-<footer class="band" style="padding-block:28px">
-  <div class="wrap">
-    <span>Dr. Priyambada Tripathi · Vidyashilp University, Bengaluru</span>
-    <span>priyambada.t@vidyashilp.edu.in · dupriyam@gmail.com</span>
-  </div>
-</footer>
+<footer>Priyambada Tripathi · Vidyashilp University, Bengaluru · priyambada.t [at] vidyashilp [dot] edu [dot] in · dupriyam [at] gmail [dot] com</footer>
 
 <script>
 {
@@ -280,23 +200,23 @@ const du = [
   ["Financial Mathematics","B.Sc. (Hons.) Mathematics"]
 ];
 const mentor = [
-  ["Mentor for capstone projects, B.Tech. (Hons.) Data Science, Semester VIII."],
-  ["Guide for summer internships and in-house internship, B.Tech. (Hons.) Data Science, Semester V."],
-  ["Mentor at MTTS-2022 Level O onsite camp, IISER Kolkata, Certificate of Appreciation."],
-  ["Mentor for Initiation into Mathematics (InitMath) with the Bihar Mathematical Society"],
-  ["Mentor for the MTTS follow-up course on Linear Algebra to OFCM, online."],
-  ["Mentor for the MTTS follow-up course on Real Analysis to OFCM, online."],
-  ["Mentor for MTTS “Gateway to Real Analysis: Real Number System and Sequences”, online."],
-  ["Mentor for the MTTS Online Foundation Course in Mathematics, Delhi Zone."],
-  ["Mentor for the Online Mini-MTTS Program, D.D.U. College, University of Delhi."]
+  "Mentor for capstone projects, B.Tech. (Hons.) Data Science, Semester VIII.",
+  "Guide for summer internships and an in-house internship, B.Tech. (Hons.) Data Science, Semester V.",
+  "Mentor at the MTTS-2022 Level O onsite camp, IISER Kolkata (Certificate of Appreciation).",
+  "Mentor for Initiation into Mathematics (InitMath) with the Bihar Mathematical Society.",
+  "Mentor for the MTTS follow-up course on Linear Algebra to OFCM, online.",
+  "Mentor for the MTTS follow-up course on Real Analysis to OFCM, online.",
+  "Mentor for MTTS “Gateway to Real Analysis: Real Number System and Sequences”, online.",
+  "Mentor for the MTTS Online Foundation Course in Mathematics, Delhi Zone.",
+  "Mentor for the Online Mini-MTTS Program, D.D.U. College, University of Delhi."
 ];
 const talks = [
-  ["Outreach webinar for Page Academy, Hyderabad, Vidyashilp University.""],
-  ["Invited talk “Riemann Integration” on Maths’ Aspirants for NET/GATE/Ph.D. entrance aspirants, ","https://www.youtube.com/watch?v=yll28yb2BxI"],
-  ["Invited panelist, Fourth Online Annual Conference of the Mathematics Teachers Association of India,",""],
-  ["Invited speaker, “Career Opportunities in Mathematics”, O.P. Jindal University webinar,",""],
+  ["Outreach webinar for Page Academy, Hyderabad, Vidyashilp University.",""],
+  ["Invited talk “Riemann Integration” on Maths’ Aspirants for NET/GATE/Ph.D. entrance aspirants.","https://www.youtube.com/watch?v=yll28yb2BxI"],
+  ["Invited panelist, Fourth Online Annual Conference of the Mathematics Teachers Association of India.",""],
+  ["Invited speaker, “Career Opportunities in Mathematics”, O.P. Jindal University webinar.",""],
   ["Invited talk “Career Opportunity in Mathematics” on Maths’ Aspirants, 2 November.","https://www.youtube.com/watch?v=9dEhV6pc0Vo"],
-  ["Invited speaker, “Career Opportunities in Mathematics”, O.P. Jindal University webinar, ",""]
+  ["Invited speaker, “Career Opportunities in Mathematics”, O.P. Jindal University webinar.",""]
 ];
 const tools = ["R","Python","Mathematica","MATLAB","Maxima","SPSS","JMP","Tableau","Power BI","LaTeX"];
 const pubs = [
@@ -309,68 +229,45 @@ const pubs = [
 const links = [
   ["Google Scholar","Citations and full publication list","https://scholar.google.com/citations?user=oXB1FKwAAAAJ&hl=en"],
   ["arXiv preprint","Multi-lumps in dispersive frameworks (2025)","https://arxiv.org/abs/2506.23391"],
-  ["Talk: Riemann Integration","Maths’ Aspirants, December 2022 (video)","https://www.youtube.com/watch?v=yll28yb2BxI"],
-  ["Talk: Careers in Mathematics","Maths’ Aspirants, November 2021 (video)","https://www.youtube.com/watch?v=9dEhV6pc0Vo"],
+  ["Talk: Riemann Integration","Maths’ Aspirants (video)","https://www.youtube.com/watch?v=yll28yb2BxI"],
+  ["Talk: Careers in Mathematics","Maths’ Aspirants (video)","https://www.youtube.com/watch?v=9dEhV6pc0Vo"],
   ["Vidyashilp University","School of Engineering & Technology","https://vidyashilp.edu.in/"],
   ["MTTS Programme","Mathematics Training and Talent Search","https://mtts.org.in/"],
-  ["The R Project","Download R for Statistics with R courses","https://www.r-project.org/"],
-  ["R for Data Science","Free textbook for data analysis in R","https://r4ds.hadley.nz/"],
-  ["Email","priyambada.t@vidyashilp.edu.in","mailto:priyambada.t@vidyashilp.edu.in"]
+  ["The R Project","Download R for the Statistics with R courses","https://www.r-project.org/"],
+  ["R for Data Science","Free textbook for data analysis in R","https://r4ds.hadley.nz/"]
 ];
 
-const stats = [[vsu.length + du.length,"courses taught"],[new Date().getFullYear() - 2013 + "+","years of teaching"],[13,"internships guided, 2024–25"],[7,"mentoring certificates, 2020–22"]];
-$("stats").innerHTML = stats.map(([n,l]) => `<div class="stat"><b>${n}</b><span>${esc(l)}</span></div>`).join("");
-
-const courseBox = (title, sub, rows) => `<div class="box"><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p><ul class="cl">${rows.map(([s,c,p]) => `<li><span class="sem">${esc(s)}</span><span>${esc(c)}<span class="prog">${esc(p)}</span></span></li>`).join("")}</ul></div>`;
-$("courses").innerHTML = courseBox("Vidyashilp University","2023 – present · B.Tech. (Hons.) Data Science", vsu) + courseBox("University of Delhi","2013 – 2023 · Shaheed Bhagat Singh College and Dyal Singh College", du);
-
-const tl = rows => rows.map(([y,t,u]) => `<li><span class="y">${esc(y)}</span><span>${esc(t)}${u ? ` <a href="${esc(u)}">Watch video</a>` : ""}</span></li>`).join("");
-$("mentor").innerHTML = tl(mentor);
-$("talks").innerHTML = tl(talks);
+$("vsu").innerHTML = vsu.map(([c,p]) => `<li>${esc(c)} <span class="prog">· ${esc(p)}</span></li>`).join("");
+$("du").innerHTML = du.map(([c,p]) => `<li>${esc(c)} <span class="prog">· ${esc(p)}</span></li>`).join("");
+$("mentor").innerHTML = mentor.map(t => `<li>${esc(t)}</li>`).join("");
+$("talks").innerHTML = talks.map(([t,u]) => `<li>${esc(t)}${u ? ` <a href="${esc(u)}">Watch video</a>` : ""}</li>`).join("");
 $("tools").innerHTML = tools.map(t => `<span>${esc(t)}</span>`).join("");
+$("pubs").innerHTML = pubs.map(([y,t,a,v,ix,u]) => `<li><span class="yr">${y}</span>${esc(a).replace("P. Tripathi","<strong>P. Tripathi</strong>")}. <span class="ti">${u ? `<a href="${esc(u)}">${esc(t)}</a>` : esc(t)}</span>. ${esc(v)} <span class="ix">${esc(ix)}</span></li>`).join("");
+$("lk").innerHTML = links.map(([t,d,u]) => `<li><b><a href="${esc(u)}">${esc(t)}</a></b><span>${esc(d)}</span></li>`).join("");
+$("ghbtn").href = GITHUB_URL; $("ghlink").href = GITHUB_URL;
 
-$("pubs").innerHTML = pubs.map(([y,t,a,v,ix,u]) => `<li class="pub"><span class="y">${y}</span><div><div class="t">${u ? `<a href="${esc(u)}">${esc(t)}</a>` : esc(t)}</div><div class="a">${esc(a).replace("P. Tripathi","<strong>P. Tripathi</strong>")}</div><div class="v">${esc(v)}<span class="tag">${esc(ix)}</span></div></div></li>`).join("");
+/* If photo.jpg is not uploaded yet, show initials instead */
+const ph = $("photo");
+const noPhoto = () => { const d = document.createElement("div"); d.className = "photo initials"; d.textContent = "PT"; d.setAttribute("aria-hidden","true"); ph.replaceWith(d); };
+ph.addEventListener("error", noPhoto);
+if (ph.complete && !ph.naturalWidth) noPhoto();
 
-$("lk").innerHTML = links.map(([t,d,u]) => `<a class="lk" href="${esc(u)}"><b>${esc(t)}</b><span>${esc(d)}</span><small>${esc(u.replace(/^mailto:|^https?:\/\//,"").replace(/\/$/,""))}</small></a>`).join("");
-$("ghbtn").href = GITHUB_URL;
-
-/* Lorenz attractor, RK4 */
-const pts = [];
-{
-  let x = 0.1, y = 0, z = 0; const s = 10, r = 28, b = 8/3, h = 0.006;
-  const f = (x,y,z) => [s*(y-x), x*(r-z)-y, x*y-b*z];
-  for (let i = 0; i < 9000; i++) {
-    const k1 = f(x,y,z), k2 = f(x+h/2*k1[0], y+h/2*k1[1], z+h/2*k1[2]);
-    const k3 = f(x+h/2*k2[0], y+h/2*k2[1], z+h/2*k2[2]), k4 = f(x+h*k3[0], y+h*k3[1], z+h*k3[2]);
-    x += h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]); y += h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]); z += h/6*(k1[2]+2*k2[2]+2*k3[2]+k4[2]);
-    if (i > 200) pts.push([x - 0.55*y, z]);
-  }
-}
-const sv = $("att");
-let drawn = false;
-const draw = () => {
-  const W = sv.clientWidth, H = sv.clientHeight; if (!W || !H) return;
-  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  for (const [a,c] of pts) { x0 = Math.min(x0,a); x1 = Math.max(x1,a); y0 = Math.min(y0,c); y1 = Math.max(y1,c); }
-  const pad = 16, bottom = 40, k = Math.min((W-2*pad)/(x1-x0), (H-pad-bottom)/(y1-y0));
-  const ox = (W - k*(x1-x0))/2, oy = pad;
-  const d = pts.map(([a,c],i) => (i ? "L" : "M") + (ox + k*(a-x0)).toFixed(1) + " " + (oy + k*(y1-c)).toFixed(1)).join("");
-  sv.innerHTML = `<path d="${d}"/>`;
-  if (!drawn) {
-    drawn = true;
-    const p = sv.querySelector("path"), len = Math.ceil(p.getTotalLength());
-    p.style.setProperty("--len", len); p.style.strokeDasharray = len; p.style.strokeDashoffset = 0;
-    p.style.animation = "trace 6s ease-out both";
-  }
-};
-const ro = new ResizeObserver(draw); ro.observe(sv);
-
-/* highlight current section in nav */
+/* Menu: show one section at a time, like separate pages */
+const pages = ["home","teaching","publications","links","github"];
 const navLinks = [...document.querySelectorAll("#nav a")];
-const io = new IntersectionObserver(es => {
-  for (const e of es) if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
-}, { rootMargin: "-40% 0px -55% 0px" });
-["teaching","publications","links","github","about"].forEach(id => io.observe($(id)));
+const show = () => {
+  const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  pages.forEach(p => $(p).classList.toggle("show", p === id));
+  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+};
+addEventListener("hashchange", () => { show(); window.scrollTo(0, 0); });
+show();
+
+/* Outside links open in a new tab; menu links stay on the page */
+document.querySelectorAll("a").forEach(a => {
+  const h = a.getAttribute("href") || "";
+  if (!h.startsWith("#")) { a.target = "_blank"; a.rel = "noopener"; }
+});
 }
 </script>
 </body>
